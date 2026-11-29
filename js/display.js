@@ -149,10 +149,18 @@
   async function preloadVideos() {
     for (const [k, v] of Object.entries(M.videos || {})) {
       try {
-        const r = await fetch(v.src);
-        if (!r.ok) throw new Error(r.status);
-        const b = await r.blob();
-        blobURL[k] = URL.createObjectURL(b);
+        let r = null;
+        const key = new URL(v.src, location.href).pathname;
+        // simpan ke Cache Storage (dipakai juga oleh service worker) supaya video tetap ada saat offline
+        if ('caches' in window) {
+          try {
+            const c = await caches.open('bdb2-media-v1');
+            r = await c.match(key);
+            if (!r) { const net = await fetch(v.src); if (!net.ok) throw new Error(net.status); await c.put(key, net.clone()); r = net; }
+          } catch (e) { r = null; }
+        }
+        if (!r) { r = await fetch(v.src); if (!r.ok) throw new Error(r.status); }
+        blobURL[k] = URL.createObjectURL(await r.blob());
       } catch (e) { console.warn('video preload gagal', k, e); }
     }
   }
