@@ -45,13 +45,14 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // halaman HTML & data: network-first (supaya update cepat), fallback cache
-  const netFirst = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/') || url.pathname.includes('/data/') || url.pathname.endsWith('manifest.js') || url.pathname.endsWith('precache.js');
+  // HTML, JS, CSS & data: network-first (update langsung terpakai tanpa reload ganda), fallback cache saat offline
+  const netFirst = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/') || url.pathname.includes('/data/') || url.pathname.endsWith('.js') || url.pathname.endsWith('.css');
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     if (netFirst) {
       try {
-        const res = await fetch(req, { cache: 'no-cache' });
+        // kode & data selalu versi terbaru; kalau jaringan lambat/putus (>4 dtk) pakai cache
+        const res = await Promise.race([fetch(req, { cache: 'no-cache' }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4000))]);
         if (res.ok) c.put(req, res.clone()).catch(() => {});
         return res;
       } catch (err) {
