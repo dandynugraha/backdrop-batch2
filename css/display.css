@@ -1,0 +1,100 @@
+@font-face { font-family: 'Fredoka One'; src: url(../assets/fonts/fredoka-one.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: 'Raleway'; font-weight: 700; src: url(../assets/fonts/raleway-700.woff2) format('woff2'); font-display: block; }
+
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
+body { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+body.nocursor, body.nocursor * { cursor: none !important; }
+
+#stage { position: absolute; left: 0; top: 0; width: 3840px; height: 2160px; transform-origin: 0 0; overflow: hidden; background: #f6ecaa; contain: strict; }
+#shake, #slides { position: absolute; inset: 0; }
+.slide { position: absolute; inset: 0; overflow: hidden; }
+.slide .L { position: absolute; will-change: transform, opacity; }
+.slide .A { position: absolute; inset: 0; }
+.slide img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.k-bg .A { will-change: transform; transform-origin: 50% 50%; }
+
+/* light leak hangat di atas foto latar — 2 gradien statis yang digeser via transform (murah di GPU) */
+.leak { position: absolute; inset: 0; pointer-events: none; }
+.leak i { position: absolute; display: block; border-radius: 50%; will-change: transform, opacity; }
+.leak .l1 { left: -10%; top: -25%; width: 80%; height: 95%; background: radial-gradient(closest-side, rgba(255, 236, 150, .55), rgba(255, 236, 150, 0)); }
+.leak .l2 { left: 45%; top: 35%; width: 70%; height: 85%; background: radial-gradient(closest-side, rgba(255, 200, 170, .45), rgba(255, 200, 170, 0)); }
+body[data-mode="lite"] .leak, body[data-mode="flat"] .leak { display: none; }
+
+/* kilau tipis menyapu (frame biru & airmail border) — dimask oleh bentuk layer; hanya tampil saat menyapu */
+.shine { position: absolute; inset: 0; pointer-events: none; overflow: hidden; visibility: hidden;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.shine i { position: absolute; top: -10%; bottom: -10%; left: 0; width: 22%; display: block; will-change: transform;
+  background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.6) 50%, rgba(255,255,255,0) 100%); }
+body[data-mode="lite"] .shine { display: none; }
+
+/* cangkang kartu (rekonstruksi CSS) */
+.k-cardgroup { transform-style: preserve-3d; }
+.shell-bg, .shell-sh2 { position: absolute; inset: 0; border-radius: 26px; background: #FFFBEA; }
+.shell-bg { box-shadow: -12px 20px 0 rgba(42,18,64,.35), 0 44px 70px rgba(42,18,64,.22); }
+.shell-sh2 { box-shadow: -12px 20px 0 rgba(42,18,64,.35), 0 54px 90px rgba(42,18,64,.26); opacity: 0; }
+.k-border, .k-fill { overflow: hidden; }
+
+/* segel lilin: glow ungu */
+.k-seal .glow { position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(circle, rgba(124,58,237,.75) 0%, rgba(91,42,134,.35) 40%, rgba(91,42,134,0) 70%); filter: blur(18px); opacity: .4; }
+
+/* pemenang: flip */
+.k-winner .A { perspective: 3000px; }
+.k-winner .flip { position: absolute; inset: 0; transform-style: preserve-3d; }
+.k-winner .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.k-winner .back { transform: rotateY(180deg); }
+.k-winner .back svg { width: 100%; height: 100%; display: block; filter: drop-shadow(-12px 24px 0 rgba(42,18,64,.25)); }
+#spot { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen; --spx: -20%;
+  background: radial-gradient(22% 60% at var(--spx) 40%, rgba(255,247,200,.85), rgba(255,247,200,0) 70%); }
+
+/* kartu kustom */
+.k-customtext { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 70px; padding: 0 140px; box-sizing: border-box; }
+.k-customtext .L { position: relative; display: flex; justify-content: center; max-width: 100%; }
+.k-customtext .A { position: relative; inset: auto; }
+.c-eyebrow .A { font: 64px/1 'Fredoka One', sans-serif; color: #fff; background: linear-gradient(180deg, #7B3FE4, #5B2A86); padding: 30px 60px; border-radius: 999px; letter-spacing: 3px; box-shadow: 0 10px 0 rgba(42,18,64,.25); text-transform: uppercase; }
+.c-title .A { font: 200px/1.05 'Fredoka One', sans-serif; color: #2A1240; text-align: center; text-shadow: 8px 8px 0 #F7A8D8; }
+.c-sub .A { font: 700 84px/1.2 'Raleway', sans-serif; color: #5B2A86; text-align: center; }
+
+/* video */
+.k-vframe .A { position: absolute; inset: 0; }
+.vmat { position: absolute; inset: 0; border-radius: 28px;
+  background:
+    repeating-linear-gradient(-45deg, #F06BB8 0 70px, #FFFBEA 70px 130px, #1F4FA8 130px 200px, #FFFBEA 200px 260px);
+  box-shadow: -14px 22px 0 rgba(42,18,64,.35), 0 50px 80px rgba(42,18,64,.28); }
+.vwrap { position: absolute; left: 50px; top: 50px; right: 50px; bottom: 50px; background: #120a1c; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 6px #FFFBEA; }
+.vid { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+.vlabel { position: absolute; left: 50%; bottom: -46px; transform: translateX(-50%); font: 54px/1 'Fredoka One', sans-serif; color: #fff; background: linear-gradient(180deg, #7B3FE4, #5B2A86); padding: 24px 56px; border-radius: 999px; letter-spacing: 2px; box-shadow: 0 10px 0 rgba(42,18,64,.25); white-space: nowrap; }
+.k-vframe.is-full .vmat { display: none; }
+.k-vframe.is-full .vwrap { inset: 0; border-radius: 0; box-shadow: none; }
+
+/* efek global */
+#particles { position: fixed; pointer-events: none; z-index: 5; }
+#grain { position: absolute; left: -600px; top: -600px; width: 5040px; height: 3360px; pointer-events: none; opacity: .06; z-index: 6; will-change: transform;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 2 -0.4'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+  background-size: 600px 600px; }
+#fx { position: absolute; inset: 0; pointer-events: none; z-index: 7; }
+.fx-postmark { position: absolute; left: 1220px; top: 630px; width: 1400px; height: 900px; mix-blend-mode: multiply; }
+.fx-postmark svg { width: 100%; height: 100%; }
+
+.fx-envelope { position: absolute; inset: 0; perspective: 3000px; }
+.env-body { position: absolute; inset: 0; background: #FFFBEA; overflow: hidden;
+  background-image: radial-gradient(rgba(91,42,134,.05) 1px, transparent 1px); background-size: 14px 14px; }
+.env-stripes { position: absolute; inset: 0; border: 70px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, #F06BB8 0 90px, #FFFBEA 90px 160px, #1F4FA8 160px 250px, #FFFBEA 250px 320px) 70; }
+.env-addr { position: absolute; left: 280px; bottom: 300px; display: flex; flex-direction: column; gap: 26px; color: #2A1240; }
+.env-addr span { font: 700 60px 'Raleway', sans-serif; letter-spacing: 10px; color: #5B2A86; }
+.env-addr b { font: 150px/1 'Fredoka One', sans-serif; }
+.env-addr i { font: 700 70px 'Raleway', sans-serif; font-style: normal; color: #5B2A86; }
+.env-flap { position: absolute; left: 0; top: 0; width: 100%; height: 1240px; transform-origin: 50% 0; backface-visibility: visible;
+  background: linear-gradient(180deg, #F4EAC8, #EADDAF); clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 20px 30px rgba(42,18,64,.25)); }
+.env-seal { position: absolute; left: calc(50% - 230px); top: 1010px; width: 460px; height: 452px; }
+.env-seal img { width: 100%; height: 100%; }
+
+#blackout { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 50; }
+
+#loading { position: fixed; inset: 0; z-index: 60; background: #FFFBEA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; font: 700 18px 'Raleway', sans-serif; color: #5B2A86; }
+#loading .stamp { width: 140px; height: 160px; border-radius: 6px; background: #fff; position: relative; box-shadow: -6px 10px 0 rgba(42,18,64,.25);
+  -webkit-mask: radial-gradient(circle 7px at 7px 7px, transparent 98%, #000) -7px -7px / 18px 18px; mask: radial-gradient(circle 7px at 7px 7px, transparent 98%, #000) -7px -7px / 18px 18px; }
+#loading .stamp::after { content: 'K'; position: absolute; inset: 12px; background: #7B3FE4; color: #FFE45C; font: 90px/136px 'Fredoka One', sans-serif; text-align: center; border-radius: 4px; }
+#loading .bar { width: 260px; height: 8px; background: #eadfff; border-radius: 9px; overflow: hidden; }
+#loading .bar i { display: block; width: 0; height: 100%; background: #5B2A86; transition: width .2s; }

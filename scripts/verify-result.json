@@ -1,0 +1,70 @@
+{
+ "VT01": {
+  "err": 1.42,
+  "fail": false
+ },
+ "VT02": {
+  "err": 1.052,
+  "fail": false
+ },
+ "VT03": {
+  "err": 1.051,
+  "fail": false
+ },
+ "VT04": {
+  "err": 1.037,
+  "fail": false
+ },
+ "VT05": {
+  "err": 1.085,
+  "fail": false
+ },
+ "VT06": {
+  "err": 1.216,
+  "fail": false
+ },
+ "VT07": {
+  "err": 1.024,
+  "fail": false
+ },
+ "VT08": {
+  "err": 1.11,
+  "fail": false
+ },
+ "VT09": {
+  "err": 1.1,
+  "fail": false
+ },
+ "VT10": {
+  "err": 1.106,
+  "fail": false
+ },
+ "VT11": {
+  "err": 1.078,
+  "fail": false
+ },
+ "VT12": {
+  "err": 1.079,
+  "fail": false
+ },
+ "VT13": {
+  "err": 1.144,
+  "fail": false
+ },
+ "VT14": {
+  "err": 0.907,
+  "fail": false
+ },
+ "VT15": {
+  "err": 0.705,
+  "fail": false
+ },
+ "VT16": {
+  "err": 1.052,
+  "fail": false
+ },
+ "VT17": {
+  "err": 1.27,
+  "fail": false
+ }
+}

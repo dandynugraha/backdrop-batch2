@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control · Backdrop Graduation Batch 2</title>
+<link rel="icon" href="assets/layers/1e6yil4.webp">
+<link rel="stylesheet" href="css/control.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Backdrop</b> Graduation Batch 2</div>
+  <div id="conn" class="conn off"><i></i><span>Display terputus</span></div>
+  <div id="dispflags" class="flags"></div>
+  <div class="clock"><small>Jam</small><b id="clock">--:--:--</b></div>
+  <div class="seg"><small>Segmen</small><b id="segtime">00:00</b><span id="segdur">/ --:--</span></div>
+  <label class="mode">Mode
+    <select id="mode">
+      <option value="full">Full (animasi penuh)</option>
+      <option value="lite">Lite (laptop lemah)</option>
+      <option value="flat">Flat (darurat)</option>
+    </select>
+  </label>
+</header>
+
+<main>
+  <section class="rundown">
+    <div class="sec-h">
+      <h2>Rundown <small>drag ⋮⋮ untuk urutkan · klik = tayang</small></h2>
+      <div>
+        <button id="btnUndo" title="Undo (Ctrl+Z)">↶ Undo</button>
+        <button id="btnLib" class="ghost">+ Sisipkan slide</button>
+      </div>
+    </div>
+    <ol id="list"></ol>
+  </section>
+
+  <section class="live">
+    <div class="nownext">
+      <div class="pv now">
+        <div class="tag">NOW</div>
+        <div class="thumb" id="nowThumb"></div>
+        <div class="meta"><b id="nowNo"></b> <span id="nowLabel"></span><em id="nowNote"></em></div>
+      </div>
+      <div class="pv next">
+        <div class="tag">NEXT</div>
+        <div class="thumb" id="nextThumb"></div>
+        <div class="meta"><b id="nextNo"></b> <span id="nextLabel"></span></div>
+      </div>
+    </div>
+
+    <div id="vpanel" class="vpanel" hidden>
+      <div class="vrow">
+        <button id="vToggle" class="vbtn">▶ Play</button>
+        <button id="vRestart" class="vbtn ghost">⟲ Ulang</button>
+        <button id="vMute" class="vbtn ghost">🔈 Mute</button>
+        <label class="vol">Vol <input id="vVol" type="range" min="0" max="1" step="0.05" value="1"></label>
+        <span id="vTime" class="vtime">0:00 / 0:00</span>
+      </div>
+      <input id="vSeek" type="range" min="0" max="100" step="0.1" value="0">
+      <div id="vWarn" class="warn" hidden>⚠ Browser memblokir suara/autoplay di display. <b>Klik sekali di layar videotron</b> (atau tekan tombol apa pun di window display), lalu tekan ▶ Play.</div>
+    </div>
+
+    <div class="mainbtns">
+      <button id="btnPrev" class="big prev">◀ PREV</button>
+      <button id="btnNext" class="big next">NEXT ▶</button>
+    </div>
+    <div class="subbtns">
+      <button id="btnBlack" class="tog">⬛ BLACKOUT <kbd>B</kbd></button>
+      <button id="btnFreeze" class="tog">❄ FREEZE</button>
+      <button id="btnStandby">⌂ STANDBY VT01 <kbd>S</kbd></button>
+    </div>
+    <p class="hint">Shortcut: <kbd>→</kbd>/<kbd>Space</kbd>/<kbd>PgDn</kbd> next · <kbd>←</kbd>/<kbd>PgUp</kbd> prev · angka + <kbd>Enter</kbd> lompat ke nomor · <kbd>Ctrl+Z</kbd> undo. <span id="jumpbuf"></span></p>
+  </section>
+</main>
+
+<footer class="bottom">
+  <button id="btnProject" class="primary">🖥 Proyeksikan ke Videotron</button>
+  <button id="btnOpen" class="ghost">Buka display (window biasa)</button>
+  <span class="sp"></span>
+  <button id="btnExport" class="ghost">Export JSON</button>
+  <button id="btnImport" class="ghost">Import</button>
+  <button id="btnReset" class="danger">Reset ke default</button>
+  <input id="fileImport" type="file" accept="application/json,.json" hidden>
+</footer>
+
+<div id="lib" class="drawer" hidden>
+  <div class="drawer-h"><h3>Library slide</h3><small>klik = sisipkan setelah item yang sedang tayang · atau drag ke rundown</small><button id="libClose">✕</button></div>
+  <div id="libGrid" class="libgrid"></div>
+</div>
+
+<dialog id="edit">
+  <form method="dialog" id="editForm">
+    <h3>Edit item</h3>
+    <label>Label <input name="label" required></label>
+    <div class="row">
+      <label>Section <input name="section"></label>
+      <label>Est. jam <input name="est" placeholder="19.20"></label>
+      <label>Durasi (menit) <input name="dur" type="number" min="0"></label>
+    </div>
+    <label>Catatan <input name="note"></label>
+    <fieldset class="f-custom"><legend>Kartu kustom</legend>
+      <label>Eyebrow (pill) <input name="c_eyebrow" placeholder="SESI 2 · GRADUATION"></label>
+      <label>Judul <input name="c_title"></label>
+      <label>Sub-judul <input name="c_sub"></label>
+    </fieldset>
+    <fieldset class="f-video"><legend>Video</legend>
+      <label class="chk"><input type="checkbox" name="autoNext"> Selesai → otomatis NEXT</label>
+      <label class="chk"><input type="checkbox" name="full"> Video layar penuh (tanpa bingkai)</label>
+    </fieldset>
+    <div class="actions">
+      <button value="cancel" class="ghost" formnovalidate>Batal</button>
+      <button value="ok" class="primary">Simpan</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast"></div>
+
+<script src="vendor/Sortable.min.js"></script>
+<script src="assets/manifest.js"></script>
+<script src="data/rundown.default.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/control.js"></script>
+</body>
+</html>

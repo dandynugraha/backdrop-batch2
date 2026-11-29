@@ -1,0 +1,1618 @@
+{
+ "version": 1,
+ "stage": {
+  "w": 3840,
+  "h": 2160
+ },
+ "generated": "2026-11-29T00:43:45.060Z",
+ "slides": {
+  "VT01": {
+   "title": "Standby / Open Gate",
+   "template": "standby",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1d6cjxh"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "toga",
+     "x": 3497,
+     "y": 1459,
+     "w": 311,
+     "h": 283,
+     "key": "1e5y5kh"
+    },
+    {
+     "kind": "medal",
+     "x": 3443,
+     "y": 429,
+     "w": 177,
+     "h": 277,
+     "key": "h2onei"
+    },
+    {
+     "kind": "lockup",
+     "x": 1878,
+     "y": 353,
+     "w": 1962,
+     "h": 1807,
+     "key": "z5gq11"
+    },
+    {
+     "kind": "info",
+     "x": 2089,
+     "y": 1663,
+     "w": 1569,
+     "h": 226,
+     "key": "26lgun"
+    },
+    {
+     "kind": "sbd",
+     "x": 925,
+     "y": 227,
+     "w": 1212,
+     "h": 1394,
+     "key": "143xehj"
+    },
+    {
+     "kind": "sbd",
+     "x": 107,
+     "y": 346,
+     "w": 1143,
+     "h": 1429,
+     "key": "q9z6cx"
+    },
+    {
+     "kind": "photo",
+     "x": 838,
+     "y": 525,
+     "w": 1239,
+     "h": 1635,
+     "key": "1aarud8"
+    },
+    {
+     "kind": "photo",
+     "x": 67,
+     "y": 640,
+     "w": 1255,
+     "h": 1520,
+     "key": "1krvb8d"
+    },
+    {
+     "kind": "scard",
+     "x": 152,
+     "y": 1506,
+     "w": 920,
+     "h": 377,
+     "key": "1pqvtnf"
+    },
+    {
+     "kind": "scard",
+     "x": 1055,
+     "y": 1529,
+     "w": 913,
+     "h": 391,
+     "key": "wyzm23"
+    },
+    {
+     "kind": "stamp",
+     "x": 1903,
+     "y": 1334,
+     "w": 372,
+     "h": 440,
+     "key": "b6ckzv"
+    },
+    {
+     "kind": "stamp",
+     "x": 1775,
+     "y": 141,
+     "w": 406,
+     "h": 482,
+     "key": "19hxmyi"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1llwp70"
+    }
+   ]
+  },
+  "VT02": {
+   "title": "Pembukaan Sesi 1",
+   "template": "card",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "36viqo"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "shell",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250
+    },
+    {
+     "kind": "border",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250,
+     "key": "yk7ip0"
+    },
+    {
+     "kind": "fill",
+     "x": 620,
+     "y": 520,
+     "w": 2600,
+     "h": 1150,
+     "key": "1lxqos"
+    },
+    {
+     "kind": "eyebrow",
+     "x": 1421,
+     "y": 789,
+     "w": 991,
+     "h": 137,
+     "key": "1cqqp2k"
+    },
+    {
+     "kind": "title",
+     "x": 1223,
+     "y": 1006,
+     "w": 1386,
+     "h": 211,
+     "key": "1csn91q"
+    },
+    {
+     "kind": "sub",
+     "x": 1229,
+     "y": 1323,
+     "w": 1378,
+     "h": 72,
+     "key": "1h8yfcn"
+    },
+    {
+     "kind": "stamp",
+     "x": 2935,
+     "y": 309,
+     "w": 428,
+     "h": 470,
+     "key": "gvifx1"
+    },
+    {
+     "kind": "seal",
+     "x": 3035,
+     "y": 1522,
+     "w": 342,
+     "h": 336,
+     "key": "1e6yil4"
+    },
+    {
+     "kind": "toga",
+     "x": 330,
+     "y": 270,
+     "w": 431,
+     "h": 373,
+     "key": "8wawu8"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "70y93n"
+    }
+   ]
+  },
+  "VT03": {
+   "title": "Can I Be a Mentor? — Rino",
+   "template": "speaker",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "36viqo"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "sbd",
+     "x": 142,
+     "y": 154,
+     "w": 1696,
+     "h": 2006,
+     "key": "me6bev"
+    },
+    {
+     "kind": "photo",
+     "x": 277,
+     "y": 291,
+     "w": 1599,
+     "h": 1869,
+     "key": "inzmtg"
+    },
+    {
+     "kind": "scard",
+     "x": 1783,
+     "y": 478,
+     "w": 1926,
+     "h": 1257,
+     "key": "19qy83y"
+    },
+    {
+     "kind": "tape",
+     "x": 2604,
+     "y": 436,
+     "w": 316,
+     "h": 118,
+     "key": "1u5un88"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1j37qkb"
+    }
+   ]
+  },
+  "VT04": {
+   "title": "Era of Multi-Identity — Restu",
+   "template": "speaker",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1d6cjxh"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "sbd",
+     "x": 207,
+     "y": 86,
+     "w": 1798,
+     "h": 2067,
+     "key": "876s0x"
+    },
+    {
+     "kind": "photo",
+     "x": 335,
+     "y": 249,
+     "w": 1500,
+     "h": 1911,
+     "key": "1sosv4c"
+    },
+    {
+     "kind": "scard",
+     "x": 1783,
+     "y": 478,
+     "w": 1926,
+     "h": 1257,
+     "key": "1tjzlwv"
+    },
+    {
+     "kind": "tape",
+     "x": 2604,
+     "y": 436,
+     "w": 316,
+     "h": 118,
+     "key": "1u5un88"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "70y93n"
+    }
+   ]
+  },
+  "VT05": {
+   "title": "Tanya Jawab",
+   "template": "card",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1d6cjxh"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "shell",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250
+    },
+    {
+     "kind": "border",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250,
+     "key": "yk7ip0"
+    },
+    {
+     "kind": "fill",
+     "x": 620,
+     "y": 520,
+     "w": 2600,
+     "h": 1150,
+     "key": "ydvob"
+    },
+    {
+     "kind": "eyebrow",
+     "x": 1421,
+     "y": 789,
+     "w": 991,
+     "h": 137,
+     "key": "1cqqp2k"
+    },
+    {
+     "kind": "title",
+     "x": 844,
+     "y": 1007,
+     "w": 2144,
+     "h": 267,
+     "key": "bfo0tj"
+    },
+    {
+     "kind": "sub",
+     "x": 1168,
+     "y": 1323,
+     "w": 1504,
+     "h": 73,
+     "key": "15p3z4w"
+    },
+    {
+     "kind": "stamp",
+     "x": 2935,
+     "y": 309,
+     "w": 428,
+     "h": 470,
+     "key": "15x9bcr"
+    },
+    {
+     "kind": "seal",
+     "x": 3035,
+     "y": 1522,
+     "w": 342,
+     "h": 336,
+     "key": "zos8jq"
+    },
+    {
+     "kind": "toga",
+     "x": 330,
+     "y": 270,
+     "w": 431,
+     "h": 373,
+     "key": "1bmdflf"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1c0cs9t"
+    }
+   ]
+  },
+  "VT06": {
+   "title": "Penyerahan Sertifikat Pembicara",
+   "template": "card",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "36viqo"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "shell",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250
+    },
+    {
+     "kind": "border",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250,
+     "key": "yk7ip0"
+    },
+    {
+     "kind": "fill",
+     "x": 620,
+     "y": 520,
+     "w": 2600,
+     "h": 1150,
+     "key": "1lxqos"
+    },
+    {
+     "kind": "eyebrow",
+     "x": 1421,
+     "y": 703,
+     "w": 991,
+     "h": 137,
+     "key": "1cqqp2k"
+    },
+    {
+     "kind": "title",
+     "x": 817,
+     "y": 915,
+     "w": 2203,
+     "h": 396,
+     "key": "1qmlv48"
+    },
+    {
+     "kind": "sub",
+     "x": 881,
+     "y": 1409,
+     "w": 2076,
+     "h": 72,
+     "key": "cagsss"
+    },
+    {
+     "kind": "stamp",
+     "x": 2935,
+     "y": 309,
+     "w": 428,
+     "h": 470,
+     "key": "gvifx1"
+    },
+    {
+     "kind": "seal",
+     "x": 3035,
+     "y": 1522,
+     "w": 342,
+     "h": 336,
+     "key": "1e6yil4"
+    },
+    {
+     "kind": "toga",
+     "x": 330,
+     "y": 270,
+     "w": 431,
+     "h": 373,
+     "key": "8wawu8"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "70y93n"
+    }
+   ]
+  },
+  "VT07": {
+   "title": "ISHOMA",
+   "template": "card",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1d6cjxh"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "shell",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250
+    },
+    {
+     "kind": "border",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250,
+     "key": "yk7ip0"
+    },
+    {
+     "kind": "fill",
+     "x": 620,
+     "y": 520,
+     "w": 2600,
+     "h": 1150,
+     "key": "ydvob"
+    },
+    {
+     "kind": "eyebrow",
+     "x": 1769,
+     "y": 739,
+     "w": 295,
+     "h": 137,
+     "key": "uraajr"
+    },
+    {
+     "kind": "title",
+     "x": 1423,
+     "y": 964,
+     "w": 993,
+     "h": 204,
+     "key": "sow4c8"
+    },
+    {
+     "kind": "sub",
+     "x": 1246,
+     "y": 1273,
+     "w": 1347,
+     "h": 171,
+     "key": "12v8rm6"
+    },
+    {
+     "kind": "stamp",
+     "x": 2935,
+     "y": 309,
+     "w": 428,
+     "h": 470,
+     "key": "1vjir43"
+    },
+    {
+     "kind": "seal",
+     "x": 3035,
+     "y": 1522,
+     "w": 342,
+     "h": 336,
+     "key": "zos8jq"
+    },
+    {
+     "kind": "toga",
+     "x": 330,
+     "y": 270,
+     "w": 431,
+     "h": 373,
+     "key": "1bmdflf"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "70y93n"
+    }
+   ]
+  },
+  "VT08": {
+   "title": "Pembukaan Sesi 2: Graduation Night",
+   "template": "card",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "36viqo"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "shell",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250
+    },
+    {
+     "kind": "border",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250,
+     "key": "yk7ip0"
+    },
+    {
+     "kind": "fill",
+     "x": 620,
+     "y": 520,
+     "w": 2600,
+     "h": 1150,
+     "key": "ydvob"
+    },
+    {
+     "kind": "eyebrow",
+     "x": 1507,
+     "y": 789,
+     "w": 820,
+     "h": 137,
+     "key": "z6v7n"
+    },
+    {
+     "kind": "title",
+     "x": 867,
+     "y": 1007,
+     "w": 2101,
+     "h": 265,
+     "key": "1ktwkjl"
+    },
+    {
+     "kind": "sub",
+     "x": 1552,
+     "y": 1323,
+     "w": 737,
+     "h": 72,
+     "key": "w7bjsv"
+    },
+    {
+     "kind": "stamp",
+     "x": 2935,
+     "y": 309,
+     "w": 428,
+     "h": 470,
+     "key": "bagq68"
+    },
+    {
+     "kind": "seal",
+     "x": 3035,
+     "y": 1522,
+     "w": 342,
+     "h": 336,
+     "key": "zos8jq"
+    },
+    {
+     "kind": "toga",
+     "x": 330,
+     "y": 270,
+     "w": 431,
+     "h": 373,
+     "key": "1chfidt"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1j37qkb"
+    }
+   ]
+  },
+  "VT09": {
+   "title": "Indonesia Raya & Hymne IPB",
+   "template": "card",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1d6cjxh"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "shell",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250
+    },
+    {
+     "kind": "border",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250,
+     "key": "yk7ip0"
+    },
+    {
+     "kind": "fill",
+     "x": 620,
+     "y": 520,
+     "w": 2600,
+     "h": 1150,
+     "key": "ydvob"
+    },
+    {
+     "kind": "eyebrow",
+     "x": 1507,
+     "y": 703,
+     "w": 820,
+     "h": 137,
+     "key": "z6v7n"
+    },
+    {
+     "kind": "title",
+     "x": 1061,
+     "y": 916,
+     "w": 1713,
+     "h": 442,
+     "key": "1ujirob"
+    },
+    {
+     "kind": "sub",
+     "x": 1495,
+     "y": 1409,
+     "w": 852,
+     "h": 56,
+     "key": "77zyrj"
+    },
+    {
+     "kind": "stamp",
+     "x": 2935,
+     "y": 309,
+     "w": 428,
+     "h": 470,
+     "key": "15x9bcr"
+    },
+    {
+     "kind": "seal",
+     "x": 3035,
+     "y": 1522,
+     "w": 342,
+     "h": 336,
+     "key": "zos8jq"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1c0cs9t"
+    }
+   ]
+  },
+  "VT10": {
+   "title": "Sambutan Ketua",
+   "template": "card",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "36viqo"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "shell",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250
+    },
+    {
+     "kind": "border",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250,
+     "key": "yk7ip0"
+    },
+    {
+     "kind": "fill",
+     "x": 620,
+     "y": 520,
+     "w": 2600,
+     "h": 1150,
+     "key": "1lxqos"
+    },
+    {
+     "kind": "eyebrow",
+     "x": 1507,
+     "y": 739,
+     "w": 820,
+     "h": 137,
+     "key": "z6v7n"
+    },
+    {
+     "kind": "title",
+     "x": 913,
+     "y": 957,
+     "w": 2002,
+     "h": 211,
+     "key": "1t5kje2"
+    },
+    {
+     "kind": "sub",
+     "x": 1393,
+     "y": 1273,
+     "w": 1057,
+     "h": 155,
+     "key": "1j5su68"
+    },
+    {
+     "kind": "stamp",
+     "x": 2935,
+     "y": 309,
+     "w": 428,
+     "h": 470,
+     "key": "gvifx1"
+    },
+    {
+     "kind": "seal",
+     "x": 3035,
+     "y": 1522,
+     "w": 342,
+     "h": 336,
+     "key": "1e6yil4"
+    },
+    {
+     "kind": "toga",
+     "x": 330,
+     "y": 270,
+     "w": 431,
+     "h": 373,
+     "key": "8wawu8"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "70y93n"
+    }
+   ]
+  },
+  "VT11": {
+   "title": "Sambutan PRPM & Pembina",
+   "template": "card",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1d6cjxh"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "shell",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250
+    },
+    {
+     "kind": "border",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250,
+     "key": "yk7ip0"
+    },
+    {
+     "kind": "fill",
+     "x": 620,
+     "y": 520,
+     "w": 2600,
+     "h": 1150,
+     "key": "ydvob"
+    },
+    {
+     "kind": "eyebrow",
+     "x": 1507,
+     "y": 703,
+     "w": 820,
+     "h": 137,
+     "key": "z6v7n"
+    },
+    {
+     "kind": "title",
+     "x": 987,
+     "y": 916,
+     "w": 1858,
+     "h": 395,
+     "key": "q39oj7"
+    },
+    {
+     "kind": "sub",
+     "x": 936,
+     "y": 1409,
+     "w": 1971,
+     "h": 56,
+     "key": "u6yrw2"
+    },
+    {
+     "kind": "stamp",
+     "x": 2935,
+     "y": 309,
+     "w": 428,
+     "h": 470,
+     "key": "1vjir43"
+    },
+    {
+     "kind": "seal",
+     "x": 3035,
+     "y": 1522,
+     "w": 342,
+     "h": 336,
+     "key": "zos8jq"
+    },
+    {
+     "kind": "toga",
+     "x": 330,
+     "y": 270,
+     "w": 431,
+     "h": 373,
+     "key": "1bmdflf"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "70y93n"
+    }
+   ]
+  },
+  "VT12": {
+   "title": "Laporan Pertanggungjawaban",
+   "template": "card",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1o4w0dv"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "shell",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250
+    },
+    {
+     "kind": "border",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250,
+     "key": "yk7ip0"
+    },
+    {
+     "kind": "fill",
+     "x": 620,
+     "y": 520,
+     "w": 2600,
+     "h": 1150,
+     "key": "ydvob"
+    },
+    {
+     "kind": "eyebrow",
+     "x": 1507,
+     "y": 703,
+     "w": 820,
+     "h": 137,
+     "key": "z6v7n"
+    },
+    {
+     "kind": "title",
+     "x": 838,
+     "y": 924,
+     "w": 2156,
+     "h": 432,
+     "key": "gps5pb"
+    },
+    {
+     "kind": "sub",
+     "x": 943,
+     "y": 1409,
+     "w": 1957,
+     "h": 72,
+     "key": "o12w1p"
+    },
+    {
+     "kind": "stamp",
+     "x": 2935,
+     "y": 309,
+     "w": 428,
+     "h": 470,
+     "key": "9y7ufi"
+    },
+    {
+     "kind": "seal",
+     "x": 3035,
+     "y": 1522,
+     "w": 342,
+     "h": 336,
+     "key": "17bkerj"
+    },
+    {
+     "kind": "toga",
+     "x": 330,
+     "y": 270,
+     "w": 431,
+     "h": 373,
+     "key": "1a8ut7t"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1j37qkb"
+    }
+   ]
+  },
+  "VT13": {
+   "title": "Awarding Night",
+   "template": "card",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "36viqo"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "shell",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250
+    },
+    {
+     "kind": "border",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250,
+     "key": "yk7ip0"
+    },
+    {
+     "kind": "fill",
+     "x": 620,
+     "y": 520,
+     "w": 2600,
+     "h": 1150,
+     "key": "ydvob"
+    },
+    {
+     "kind": "eyebrow",
+     "x": 1507,
+     "y": 739,
+     "w": 820,
+     "h": 137,
+     "key": "z6v7n"
+    },
+    {
+     "kind": "title",
+     "x": 983,
+     "y": 957,
+     "w": 1865,
+     "h": 265,
+     "key": "bm1ah2"
+    },
+    {
+     "kind": "sub",
+     "x": 1229,
+     "y": 1272,
+     "w": 1383,
+     "h": 172,
+     "key": "fyfioe"
+    },
+    {
+     "kind": "stamp",
+     "x": 2935,
+     "y": 309,
+     "w": 428,
+     "h": 470,
+     "key": "1xsg2se"
+    },
+    {
+     "kind": "seal",
+     "x": 3035,
+     "y": 1522,
+     "w": 342,
+     "h": 336,
+     "key": "z8h6hq"
+    },
+    {
+     "kind": "toga",
+     "x": 330,
+     "y": 270,
+     "w": 431,
+     "h": 373,
+     "key": "1a8ut7t"
+    },
+    {
+     "kind": "medal",
+     "x": 341,
+     "y": 1200,
+     "w": 401,
+     "h": 612,
+     "key": "t3ystl"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1c0cs9t"
+    }
+   ]
+  },
+  "VT14": {
+   "title": "Awarding: Nominasi (template)",
+   "template": "nominee",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "36viqo"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "eyebrow",
+     "x": 1363,
+     "y": 380,
+     "w": 1108,
+     "h": 137,
+     "key": "uxjhos"
+    },
+    {
+     "kind": "cat",
+     "x": 1150,
+     "y": 558,
+     "w": 1532,
+     "h": 202,
+     "key": "1f6k1ki"
+    },
+    {
+     "kind": "nominee",
+     "x": 320,
+     "y": 841,
+     "w": 1044,
+     "h": 1214,
+     "key": "161h0r4"
+    },
+    {
+     "kind": "nominee",
+     "x": 1425,
+     "y": 818,
+     "w": 1018,
+     "h": 1194,
+     "key": "1b6ehik"
+    },
+    {
+     "kind": "nominee",
+     "x": 2447,
+     "y": 841,
+     "w": 1018,
+     "h": 1194,
+     "key": "1mktb6k"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "70y93n"
+    }
+   ]
+  },
+  "VT15": {
+   "title": "Awarding: Pemenang (template)",
+   "template": "winner",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "36viqo"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "winner",
+     "x": 1014,
+     "y": 310,
+     "w": 1812,
+     "h": 1532,
+     "key": "im7x0l"
+    },
+    {
+     "kind": "medal",
+     "x": 544,
+     "y": 990,
+     "w": 569,
+     "h": 839,
+     "key": "kdorho"
+    },
+    {
+     "kind": "toga",
+     "x": 805,
+     "y": 160,
+     "w": 522,
+     "h": 451,
+     "key": "6ahi8m"
+    },
+    {
+     "kind": "stamp",
+     "x": 2799,
+     "y": 1181,
+     "w": 527,
+     "h": 627,
+     "key": "1ifb217"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "70y93n"
+    }
+   ]
+  },
+  "VT16": {
+   "title": "Pembagian Sertifikat",
+   "template": "card",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "36viqo"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "shell",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250
+    },
+    {
+     "kind": "border",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250,
+     "key": "yk7ip0"
+    },
+    {
+     "kind": "fill",
+     "x": 620,
+     "y": 520,
+     "w": 2600,
+     "h": 1150,
+     "key": "ydvob"
+    },
+    {
+     "kind": "eyebrow",
+     "x": 1507,
+     "y": 656,
+     "w": 820,
+     "h": 137,
+     "key": "z6v7n"
+    },
+    {
+     "kind": "title",
+     "x": 1257,
+     "y": 874,
+     "w": 1317,
+     "h": 477,
+     "key": "1uc0def"
+    },
+    {
+     "kind": "sub",
+     "x": 1398,
+     "y": 1456,
+     "w": 1046,
+     "h": 56,
+     "key": "b7uggw"
+    },
+    {
+     "kind": "stamp",
+     "x": 2935,
+     "y": 309,
+     "w": 428,
+     "h": 470,
+     "key": "1fd4rmz"
+    },
+    {
+     "kind": "seal",
+     "x": 3035,
+     "y": 1522,
+     "w": 342,
+     "h": 336,
+     "key": "17bkerj"
+    },
+    {
+     "kind": "toga",
+     "x": 330,
+     "y": 270,
+     "w": 431,
+     "h": 373,
+     "key": "1a8ut7t"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1j37qkb"
+    }
+   ]
+  },
+  "VT17": {
+   "title": "Dokumentasi & Penutup",
+   "template": "card",
+   "layers": [
+    {
+     "kind": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1d6cjxh"
+    },
+    {
+     "kind": "frame",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "ivkwf"
+    },
+    {
+     "kind": "shell",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250
+    },
+    {
+     "kind": "border",
+     "x": 570,
+     "y": 470,
+     "w": 2700,
+     "h": 1250,
+     "key": "yk7ip0"
+    },
+    {
+     "kind": "fill",
+     "x": 620,
+     "y": 520,
+     "w": 2600,
+     "h": 1150,
+     "key": "ydvob"
+    },
+    {
+     "kind": "eyebrow",
+     "x": 1695,
+     "y": 653,
+     "w": 443,
+     "h": 137,
+     "key": "f0w3xw"
+    },
+    {
+     "kind": "title",
+     "x": 869,
+     "y": 866,
+     "w": 2095,
+     "h": 440,
+     "key": "165br5n"
+    },
+    {
+     "kind": "sub",
+     "x": 1215,
+     "y": 1359,
+     "w": 1410,
+     "h": 172,
+     "key": "10qirjm"
+    },
+    {
+     "kind": "stamp",
+     "x": 2935,
+     "y": 309,
+     "w": 428,
+     "h": 470,
+     "key": "125baoh"
+    },
+    {
+     "kind": "seal",
+     "x": 3035,
+     "y": 1522,
+     "w": 342,
+     "h": 336,
+     "key": "z8h6hq"
+    },
+    {
+     "kind": "toga",
+     "x": 330,
+     "y": 270,
+     "w": 431,
+     "h": 373,
+     "key": "1a8ut7t"
+    },
+    {
+     "kind": "top",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 2160,
+     "key": "1c0cs9t"
+    }
+   ]
+  }
+ },
+ "videos": {
+  "indonesia-raya": {
+   "title": "Indonesia Raya",
+   "src": "assets/video/indonesia-raya.mp4",
+   "dur": 109.4,
+   "poster": "VT09"
+  },
+  "himne-ipb": {
+   "title": "Himne IPB",
+   "src": "assets/video/himne-ipb.mp4",
+   "dur": 113.1,
+   "poster": "VT09"
+  }
+ }
+}
