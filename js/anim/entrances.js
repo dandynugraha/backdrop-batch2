@@ -52,8 +52,8 @@
       get(s, 'medal').forEach(l => tl.fromTo(l.el, { rotation: -50, y: -300, opacity: 0, transformOrigin: '50% 0%' }, { rotation: 0, y: 0, opacity: 1, duration: 1.1, ease: 'elastic.out(1,0.45)', immediateRender: true }, 1.4));
     },
     speaker(s, tl) {
-      get(s, 'sbd').forEach((l, i) => tl.fromTo(l.el, { x: -500, rotation: -12, scale: 0.85, opacity: 0, filter: 'drop-shadow(70px 90px 40px rgba(42,18,64,0.45))' },
-        { x: 0, rotation: 0, scale: 1, opacity: 1, filter: 'drop-shadow(0px 0px 0px rgba(42,18,64,0))', duration: 0.85, ease: 'power3.out', immediateRender: true, clearProps: 'filter' }, i * 0.1));
+      get(s, 'sbd').forEach((l, i) => tl.fromTo(l.el, { x: -500, rotation: -12, scale: 0.85, opacity: 0 },
+        { x: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.85, ease: 'power3.out', immediateRender: true }, i * 0.1));
       get(s, 'photo').forEach((l, i) => tl.fromTo(l.el, { y: 400, opacity: 0 }, { y: 0, opacity: 1, duration: 1.0, ease: 'expo.out', immediateRender: true }, 0.25 + i * 0.1));
       get(s, 'scard').forEach((l, i) => tl.fromTo(l.el, { x: 500, rotation: 4, opacity: 0 }, { x: 0, rotation: 0, opacity: 1, duration: 0.75, ease: 'back.out(1.3)', immediateRender: true }, 0.5 + i * 0.1));
       get(s, 'tape').forEach(l => tl.fromTo(l.el, { scaleX: 0, rotation: -6, transformOrigin: '0% 50%' }, { scaleX: 1, rotation: 0, duration: 0.3, ease: 'power2.out', immediateRender: true }, 1.15));

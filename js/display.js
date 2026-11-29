@@ -86,6 +86,10 @@
       // pastikan gambar slide baru sudah ter-decode sebelum animasi
       await Promise.all([...s.el.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => {}) : 0));
       const enter = BDEnter.build(s);
+      // slide lama dibekukan (ambient-nya tidak perlu jalan saat sedang disobek/ditutup)
+      if (old) { old.tweens.forEach(t => { try { t.pause(); } catch (e) {} }); }
+      // beri browser beberapa frame untuk me-raster slide baru (di bawah slide lama) sebelum animasi mulai
+      for (let k = 0; k < 4; k++) await new Promise(r => requestAnimationFrame(r));
       try { BDAmbient.start(s, { mode: state.mode }); } catch (e) { console.warn(e); }
       shown = s;
 
@@ -140,7 +144,7 @@
     applyFx();
   }
   function applyFx() {
-    if (fxMode === 'full' && !setFreeze._on && !calm) { BDParticles.start(); BDAmbient.startGrain(grainEl); }
+    if (fxMode === 'full' && !setFreeze._on && !calm) { BDParticles.start(); }
     else { BDParticles.stop(true); BDAmbient.stopGrain(grainEl); }
   }
 
@@ -262,6 +266,9 @@
   });
   document.addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('selectstart', e => e.preventDefault());
+
+  // elemen yang pernah dianimasikan tetap di layer GPU (tidak di-raster ulang setiap akhir tween)
+  gsap.config({ force3D: true });
 
   // ---------- start ----------
   async function start() {

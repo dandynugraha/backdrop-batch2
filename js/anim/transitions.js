@@ -70,7 +70,7 @@
     fx = {};
     fx.postmark = document.createElement('div');
     fx.postmark.className = 'fx-postmark';
-    fx.postmark.innerHTML = BDFx.postmarkSVG();
+    fx.postmark.innerHTML = '<img src="assets/fx/postmark.webp" alt="" style="width:100%;height:100%;display:block">';
     fxRoot.appendChild(fx.postmark);
 
     fx.envelope = document.createElement('div');
@@ -79,12 +79,9 @@
       <div class="env-flap"></div><div class="env-seal"><img src="assets/layers/zos8jq.webp" alt=""></div>`;
     fxRoot.appendChild(fx.envelope);
     gsap.set([fx.postmark, fx.envelope], { autoAlpha: 0 });
-    fx.mask = BDFx.perforationMaskURL();
-    // pra-muat mask (kalau belum ter-raster, elemen bermask tampil transparan di frame pertama)
-    const pre = document.createElement('div');
-    Object.assign(pre.style, { position: 'absolute', left: '0', top: '0', width: '4px', height: '4px', opacity: '0.01' });
-    setMask(pre, fx.mask);
-    fxRoot.appendChild(pre);
+    // hangatkan raster postmark & amplop sekali saat load supaya pemakaian pertama tidak tersendat
+    gsap.set([fx.postmark, fx.envelope], { autoAlpha: 0.001 });
+    requestAnimationFrame(() => requestAnimationFrame(() => gsap.set([fx.postmark, fx.envelope], { autoAlpha: 0 })));
   }
 
   function setMask(el, url) {
@@ -101,18 +98,26 @@
     return new Promise(resolve => {
       if (!oldEl) { enterTl.play(0); gsap.fromTo(newEl, { opacity: 0 }, { opacity: 1, duration: 0.4, onComplete: resolve }); return; }
       const pm = fx.postmark;
-      setMask(oldEl, fx.mask);
-      const mx = { v: 0 };
-      const apply = () => { const p = `${mx.v}px 0px`; oldEl.style.webkitMaskPosition = p; oldEl.style.maskPosition = p; };
+      // wadah (W, clip persegi) berisi slide lama (I, kontra-geser) -> tepi kanan W = garis sobekan perforasi.
+      // Clip sejajar sumbu = murah di GPU (clip miring memaksa mask layer per frame).
+      const EDGE = SW + 90;
+      const W = document.createElement('div'), I = document.createElement('div'), edge = document.createElement('div');
+      W.className = 'tear'; I.className = 'tear-in'; edge.className = 'tear-edge';
+      Object.assign(W.style, { left: '0px', top: '0px', width: EDGE + 'px', height: SH + 'px' });
+      Object.assign(I.style, { left: '0px', top: '0px', width: SW + 'px', height: SH + 'px' });
+      oldEl.parentNode.appendChild(W);          // di atas slide baru
+      I.appendChild(oldEl); W.append(I, edge);
+      const d = { v: 0 };
+      const apply = () => { W.style.transform = `translate3d(${d.v}px,0,0)`; I.style.transform = `translate3d(${-d.v}px,0,0)`; };
       apply();
       const rot = -14 + Math.random() * 18;
-      const tl = gsap.timeline({ onComplete: () => { clearMask(oldEl); resolve(); } });
+      const tl = gsap.timeline({ onComplete: () => { W.remove(); resolve(); } });
       tl.set(pm, { autoAlpha: 1, scale: 1.4, rotation: rot, opacity: 0 })
         .to(pm, { scale: 1, opacity: 0.85, duration: 0.12, ease: 'power4.in' })
         .call(() => BDEnter.shake(7, 0.13))
-        .to(mx, { v: -4800, duration: 0.85, ease: 'power2.inOut', onUpdate: apply }, 0.2)
+        .to(d, { v: -(EDGE + 20), duration: 0.9, ease: 'power2.inOut', onUpdate: apply }, 0.2)
         .to(pm, { opacity: 0, duration: 0.35, ease: 'power1.in' }, 0.62)
-        .call(() => enterTl.play(0), null, 0.2 + 0.85 * 0.6);
+        .call(() => enterTl.play(0), null, 0.2 + 0.9 * 0.6);
     });
   }
 

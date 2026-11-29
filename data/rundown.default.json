@@ -5,7 +5,7 @@
     { "id": "r02", "label": "Open Gate", "slide": "VT01", "section": "Pra-acara", "est": "16.00", "dur": 30, "hidden": false, "note": "" },
     { "id": "r03", "label": "Pembukaan & Bridging Sesi 1", "slide": "VT02", "section": "Sesi 1", "est": "16.30", "dur": 5, "hidden": false, "note": "" },
     { "id": "r04", "label": "Bridging to Bang Rino", "slide": "VT03", "section": "Sesi 1", "est": "16.35", "dur": 5, "hidden": false, "note": "" },
-    { "id": "r05", "label": "Can I Be A Mentor? — Sesi Bang Rino", "slide": "VT03", "section": "Sesi 1", "est": "16.40", "dur": 30, "hidden": false, "note": "" },
+    { "id": "r05", "label": "How To Be a Good Mentor? — Sesi Bang Rino", "slide": "VT03", "section": "Sesi 1", "est": "16.40", "dur": 30, "hidden": false, "note": "" },
     { "id": "r06", "label": "Tanya Jawab", "slide": "VT05", "section": "Sesi 1", "est": "17.10", "dur": 20, "hidden": false, "note": "" },
     { "id": "r07", "label": "Penyerahan sertifikat, dokumentasi, penutup sesi 1", "slide": "VT06", "section": "Sesi 1", "est": "17.30", "dur": 10, "hidden": false, "note": "" },
     { "id": "r08", "label": "ISHOMA", "slide": "VT07", "section": "Jeda", "est": "17.40", "dur": 80, "hidden": false, "note": "" },

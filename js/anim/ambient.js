@@ -20,12 +20,6 @@
         switch (l.kind) {
           case 'bg': {
             track(s, gsap.fromTo(A, { scale: 1, x: 0, y: 0 }, { scale: 1.06, x: -36, y: -14, duration: 40, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
-            const leak = l.el.querySelector('.leak');
-            if (leak && !lite) {
-              const [l1, l2] = leak.children;
-              track(s, gsap.fromTo(l1, { x: 0, y: 0, opacity: 0.55 }, { x: 1300, y: 300, opacity: 0.9, duration: 17, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
-              track(s, gsap.fromTo(l2, { x: 0, y: 0, opacity: 0.8 }, { x: -1500, y: 250, opacity: 0.5, duration: 23, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
-            }
             break;
           }
           case 'frame': case 'border': {
@@ -41,8 +35,6 @@
             break;
           }
           case 'cardgroup': {
-            const sh2 = A.querySelector('.shell-sh2');
-            if (sh2) track(s, gsap.fromTo(sh2, { opacity: 0 }, { opacity: 1, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
             break;
           }
           case 'stamp': {

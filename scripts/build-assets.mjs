@@ -55,7 +55,7 @@ const SLIDES = {
    ["eyebrow","1cqqp2k",1421,789,991,137],["title","1csn91q",1223,1006,1386,211],["sub","1h8yfcn",1229,1323,1378,72],
    ["stamp","gvifx1"],["seal","1e6yil4"],["toga","8wawu8"],["top","70y93n"]],
  "VT03": [["bg","36viqo"],["frame","ivkwf"],["sbd","me6bev",142,154,1696,2006],["photo","inzmtg",277,291,1599,1869],
-   ["scard","19qy83y",1783,478,1926,1257],["tape","1u5un88",2604,436,316,118],["top","1j37qkb"]],
+   ["scard","19qy83yb",1783,478,1926,1257,{ text: { html: '“How To Be a<br>Good Mentor?”', cls: 'vt03-title' } }],["tape","1u5un88",2604,436,316,118],["top","1j37qkb"]],
  "VT04": [["bg","1d6cjxh"],["frame","ivkwf"],["sbd","876s0x",207,86,1798,2067],["photo","1sosv4c",335,249,1500,1911],
    ["scard","1tjzlwv",1783,478,1926,1257],["tape","1u5un88",2604,436,316,118],["top","70y93n"]],
  "VT05": [["bg","1d6cjxh"],["frame","ivkwf"],["shell"],["border","yk7ip0"],["fill","ydvob"],
@@ -106,7 +106,7 @@ const DEF = {
 
 const TEMPLATE = { VT01:'standby', VT03:'speaker', VT04:'speaker', VT14:'nominee', VT15:'winner' };
 const TITLES = {
-  VT01:'Standby / Open Gate', VT02:'Pembukaan Sesi 1', VT03:'Can I Be a Mentor? — Rino', VT04:'Era of Multi-Identity — Restu',
+  VT01:'Standby / Open Gate', VT02:'Pembukaan Sesi 1', VT03:'How To Be a Good Mentor? — Rino', VT04:'Era of Multi-Identity — Restu',
   VT05:'Tanya Jawab', VT06:'Penyerahan Sertifikat Pembicara', VT07:'ISHOMA', VT08:'Pembukaan Sesi 2: Graduation Night',
   VT09:'Indonesia Raya & Hymne IPB', VT10:'Sambutan Ketua', VT11:'Sambutan PRPM & Pembina', VT12:'Laporan Pertanggungjawaban',
   VT13:'Awarding Night', VT14:'Awarding: Nominasi (template)', VT15:'Awarding: Pemenang (template)', VT16:'Pembagian Sertifikat',
@@ -119,11 +119,12 @@ function resolve(slides) {
     out[id] = {
       title: TITLES[id] || id,
       template: TEMPLATE[id] || 'card',
-      layers: layers.map(([kind, key, x, y, w, h]) => {
+      layers: layers.map(([kind, key, x, y, w, h, extra]) => {
         const r = x === undefined ? DEF[kind] : [x, y, w, h];
         if (!r) throw new Error(`no default for ${id}/${kind}`);
         const l = { kind, x: r[0], y: r[1], w: r[2], h: r[3] };
         if (key) l.key = key;
+        if (extra) Object.assign(l, extra);
         return l;
       }),
     };

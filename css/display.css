@@ -8,17 +8,14 @@ body.nocursor, body.nocursor * { cursor: none !important; }
 #stage { position: absolute; left: 0; top: 0; width: 3840px; height: 2160px; transform-origin: 0 0; overflow: hidden; background: #f6ecaa; contain: strict; }
 #shake, #slides { position: absolute; inset: 0; }
 .slide { position: absolute; inset: 0; overflow: hidden; }
-.slide .L { position: absolute; will-change: transform, opacity; }
+.slide .L { position: absolute; }
+/* hanya layer yang terus bergerak yang dipromosikan ke GPU (layer statis besar tidak perlu) */
+.k-bg .A, .k-cardgroup, .k-vframe,
+.k-stamp .A, .k-toga .A, .k-medal .A, .k-photo .A, .k-sbd .A, .k-scard .A,
+.k-lockup .A, .k-winner .A, .k-nominee .A, .k-seal .glow { will-change: transform; }
 .slide .A { position: absolute; inset: 0; }
 .slide img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .k-bg .A { will-change: transform; transform-origin: 50% 50%; }
-
-/* light leak hangat di atas foto latar — 2 gradien statis yang digeser via transform (murah di GPU) */
-.leak { position: absolute; inset: 0; pointer-events: none; }
-.leak i { position: absolute; display: block; border-radius: 50%; will-change: transform, opacity; }
-.leak .l1 { left: -10%; top: -25%; width: 80%; height: 95%; background: radial-gradient(closest-side, rgba(255, 236, 150, .55), rgba(255, 236, 150, 0)); }
-.leak .l2 { left: 45%; top: 35%; width: 70%; height: 85%; background: radial-gradient(closest-side, rgba(255, 200, 170, .45), rgba(255, 200, 170, 0)); }
-body[data-mode="lite"] .leak, body[data-mode="flat"] .leak { display: none; }
 
 /* kilau tipis menyapu (frame biru & airmail border) — dimask oleh bentuk layer; hanya tampil saat menyapu */
 .shine { position: absolute; inset: 0; pointer-events: none; overflow: hidden; visibility: hidden;
@@ -28,10 +25,8 @@ body[data-mode="lite"] .leak, body[data-mode="flat"] .leak { display: none; }
 body[data-mode="lite"] .shine { display: none; }
 
 /* cangkang kartu (rekonstruksi CSS) */
-.k-cardgroup { transform-style: preserve-3d; }
+.k-cardgroup { }
 .shell-bg, .shell-sh2 { position: absolute; inset: 0; border-radius: 26px; background: #FFFBEA; }
-.shell-bg { box-shadow: -12px 20px 0 rgba(42,18,64,.35), 0 44px 70px rgba(42,18,64,.22); }
-.shell-sh2 { box-shadow: -12px 20px 0 rgba(42,18,64,.35), 0 54px 90px rgba(42,18,64,.26); opacity: 0; }
 .k-border, .k-fill { overflow: hidden; }
 
 /* segel lilin: glow ungu */
@@ -59,7 +54,7 @@ body[data-mode="lite"] .shine { display: none; }
 .vmat { position: absolute; inset: 0; border-radius: 28px;
   background:
     repeating-linear-gradient(-45deg, #F06BB8 0 70px, #FFFBEA 70px 130px, #1F4FA8 130px 200px, #FFFBEA 200px 260px);
-  box-shadow: -14px 22px 0 rgba(42,18,64,.35), 0 50px 80px rgba(42,18,64,.28); }
+ }
 .vwrap { position: absolute; left: 50px; top: 50px; right: 50px; bottom: 50px; background: #120a1c; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 6px #FFFBEA; }
 .vid { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
 .vlabel { position: absolute; left: 50%; bottom: -46px; transform: translateX(-50%); font: 54px/1 'Fredoka One', sans-serif; color: #fff; background: linear-gradient(180deg, #7B3FE4, #5B2A86); padding: 24px 56px; border-radius: 999px; letter-spacing: 2px; box-shadow: 0 10px 0 rgba(42,18,64,.25); white-space: nowrap; }
@@ -72,10 +67,10 @@ body[data-mode="lite"] .shine { display: none; }
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 2 -0.4'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
   background-size: 600px 600px; }
 #fx { position: absolute; inset: 0; pointer-events: none; z-index: 7; }
-.fx-postmark { position: absolute; left: 1220px; top: 630px; width: 1400px; height: 900px; mix-blend-mode: multiply; }
+.fx-postmark { position: absolute; will-change: transform, opacity; left: 1220px; top: 630px; width: 1400px; height: 900px; mix-blend-mode: multiply; }
 .fx-postmark svg { width: 100%; height: 100%; }
 
-.fx-envelope { position: absolute; inset: 0; perspective: 3000px; }
+.fx-envelope { position: absolute; inset: 0; perspective: 3000px; will-change: transform; }
 .env-body { position: absolute; inset: 0; background: #FFFBEA; overflow: hidden;
   background-image: radial-gradient(rgba(91,42,134,.05) 1px, transparent 1px); background-size: 14px 14px; }
 .env-stripes { position: absolute; inset: 0; border: 70px solid transparent;
@@ -98,3 +93,20 @@ body[data-mode="lite"] .shine { display: none; }
 #loading .stamp::after { content: 'K'; position: absolute; inset: 12px; background: #7B3FE4; color: #FFE45C; font: 90px/136px 'Fredoka One', sans-serif; text-align: center; border-radius: 4px; }
 #loading .bar { width: 260px; height: 8px; background: #eadfff; border-radius: 9px; overflow: hidden; }
 #loading .bar i { display: block; width: 0; height: 100%; background: #5B2A86; transition: width .2s; }
+
+/* teks pengganti di atas layer gambar (VT03: judul sesi Rino) */
+.ltext { position: absolute; white-space: nowrap; pointer-events: none; }
+.vt03-title { left: 186px; top: 318px; transform: rotate(1.5deg); transform-origin: 0 0;
+  font: 172px/160px 'Fredoka One', sans-serif; color: #2A1240; letter-spacing: -1px;
+  text-shadow: -8px 8px 0 #F0A2D2; }
+
+/* transisi Cap Pos: slide lama dipotong oleh wadah miring yang bergeser (clip composited, tanpa mask per-frame) */
+.tear, .tear-in { position: absolute; will-change: transform; }
+.tear { overflow: hidden; }
+.tear-edge { position: absolute; top: 0; bottom: 0; right: 0; width: 70px; background: #FFFBEA;
+  border-left: 8px solid rgba(42,18,64,.10);
+  -webkit-mask: radial-gradient(circle at 100% 50%, transparent 22px, #000 23px) 0 0 / 70px 62px repeat-y;
+          mask: radial-gradient(circle at 100% 50%, transparent 22px, #000 23px) 0 0 / 70px 62px repeat-y; }
+
+/* bayangan kartu dipanggang jadi gambar (blur besar mahal di-raster GPU laptop) */
+.slide img.fx-shadow { inset: auto; left: -160px; top: -160px; width: calc(100% + 320px); height: calc(100% + 320px); }

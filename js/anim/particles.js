@@ -1,7 +1,7 @@
 /* Debu cahaya / bokeh: 40 partikel hangat, sangat lambat naik, blur. Bukan confetti. */
 (function () {
   let cvs, ctx, parts = [], raf = 0, running = false, last = 0, W = 0, H = 0, dpr = 1;
-  const N = 42;
+  const N = 32;
   const COLORS = ['255,244,200', '255,226,180', '255,255,240', '255,210,230'];
 
   function sprite(color) {
@@ -13,6 +13,14 @@
     return c;
   }
   const sprites = COLORS.map(sprite);
+  // light leak hangat (pengganti 2 layer gradien besar): sprite kecil di-scale besar di canvas
+  const leakSprites = ['255,226,120', '255,190,160'].map(c => {
+    const k = document.createElement('canvas'); k.width = k.height = 128;
+    const g = k.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, `rgba(${c},1)`); gr.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    return k;
+  });
+  let T = 0;
 
   function spawn(p, initial) {
     p.x = Math.random() * W;
@@ -27,7 +35,7 @@
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    dpr = 1;
     W = cvs.clientWidth; H = cvs.clientHeight;
     cvs.width = W * dpr; cvs.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -37,6 +45,13 @@
     if (!running) return;
     const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
     ctx.clearRect(0, 0, W, H);
+    T += dt;
+    ctx.globalCompositeOperation = 'source-over';
+    const s1 = 0.5 - 0.5 * Math.cos(T / 17 * Math.PI), s2 = 0.5 - 0.5 * Math.cos(T / 23 * Math.PI);
+    ctx.globalAlpha = 0.16 + 0.08 * s1;
+    ctx.drawImage(leakSprites[0], W * (-0.12 + 0.34 * s1), H * (-0.3 + 0.14 * s1), W * 0.8, H * 0.95);
+    ctx.globalAlpha = 0.2 - 0.07 * s2;
+    ctx.drawImage(leakSprites[1], W * (0.45 - 0.38 * s2), H * (0.35 + 0.12 * s2), W * 0.7, H * 0.85);
     ctx.globalCompositeOperation = 'lighter';
     for (const p of parts) {
       p.y -= p.vy * dt;

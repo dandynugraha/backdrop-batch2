@@ -74,6 +74,15 @@ Lalu buka control di window Chrome biasa (profil yang sama). Keluar kiosk: `Alt+
 
 ---
 
+## Performa (laptop iGPU, mis. Intel HD 620)
+
+- Idle semua slide ±60 fps; transisi rata-rata ±56 fps.
+- Efek mahal dihindari: tanpa `mix-blend-mode`/film grain layar penuh, light leak & debu cahaya digambar di satu canvas,
+  bayangan kartu & cap pos berupa gambar jadi, sobekan "Cap Pos" memakai clip persegi yang digeser (bukan mask per frame).
+- Selama video tayang, partikel & animasi latar dimatikan otomatis.
+- Pastikan **hanya satu window display** yang terbuka; tutup tab backdrop lain (dua display = GPU dibagi dua).
+- Masih patah-patah di laptop lain? Ganti **Mode → Lite**.
+
 ## Struktur
 
 ```
@@ -107,6 +116,6 @@ Ubah rundown default: edit `data/rundown.default.json` lalu jalankan `node scrip
 
 ## Catatan untuk pemilik
 
-1. Judul sesi Rino: VT03 **"Can I Be a Mentor?"** vs label VT01 **"How To Be a Good Mentor?"** — aset diekspor apa adanya dari Figma.
+1. Judul sesi Rino diseragamkan menjadi **"How To Be a Good Mentor?"** (permintaan pemilik). Figma tidak diubah: teks judul lama dihapus dari layer kartu VT03 (`scripts/patch-vt03-title.mjs`) dan judul baru dirender sebagai teks (Fredoka One).
 2. VT14/VT15 masih placeholder → default **hidden**.
 3. "Mas Ari" di PDF = Restu Rahmana Putra, S.E. (dilabeli "Mas Restu"), sesi dipindah setelah Sambutan PRPM.

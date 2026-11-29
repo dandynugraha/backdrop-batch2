@@ -4,7 +4,7 @@
   "w": 3840,
   "h": 2160
  },
- "generated": "2026-11-29T00:48:21.664Z",
+ "generated": "2026-11-29T01:44:54.986Z",
  "slides": {
   "VT01": {
    "title": "Standby / Open Gate",
@@ -234,7 +234,7 @@
    ]
   },
   "VT03": {
-   "title": "Can I Be a Mentor? — Rino",
+   "title": "How To Be a Good Mentor? — Rino",
    "template": "speaker",
    "layers": [
     {
@@ -275,7 +275,11 @@
      "y": 478,
      "w": 1926,
      "h": 1257,
-     "key": "19qy83y"
+     "key": "19qy83yb",
+     "text": {
+      "html": "“How To Be a<br>Good Mentor?”",
+      "cls": "vt03-title"
+     }
     },
     {
      "kind": "tape",

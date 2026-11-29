@@ -19,7 +19,8 @@
   function allAssetURLs() {
     const set = new Set();
     for (const s of Object.values(M.slides)) for (const l of s.layers) if (l.key) set.add(layerURL(l.key));
-    for (const id of Object.keys(M.slides)) set.add(flatURL(id));
+    // gambar flat (1920x1080 per slide) tidak di-preload: hanya dipakai di mode Flat dan akan menggusur cache dekode layer
+    set.add("assets/fx/card-shadow.webp"); set.add("assets/fx/postmark.webp");
     return [...set];
   }
 
@@ -57,8 +58,9 @@
     const A = el('div', 'A');
     L.appendChild(A);
     if (l.kind === 'shell') {
+      const sh = el('img', 'fx-shadow'); sh.src = 'assets/fx/card-shadow.webp'; sh.alt = '';
+      A.appendChild(sh);
       A.appendChild(el('div', 'shell-bg'));
-      A.appendChild(el('div', 'shell-sh2'));
       return L;
     }
     if (l.kind === 'winner') {
@@ -70,6 +72,7 @@
       return L;
     }
     A.appendChild(imgEl(l.key));
+    if (l.text) { const t = el('div', 'ltext ' + (l.text.cls || '')); t.innerHTML = l.text.html; A.appendChild(t); }
     if (l.kind === 'frame' || l.kind === 'border') {
       const sh = el('div', 'shine');
       const m = `url(${layerURL(l.key)})`;
@@ -78,7 +81,6 @@
       A.appendChild(sh);
     }
     if (l.kind === 'seal') L.insertBefore(el('div', 'glow'), A);
-    if (l.kind === 'bg') { const lk = el('div', 'leak'); lk.append(el('i', 'l1'), el('i', 'l2')); L.appendChild(lk); }
     return L;
   }
 
@@ -142,6 +144,7 @@
       ? { left: 0, top: 0, width: SW + 'px', height: SH + 'px' }
       : { left: VBOX.x + 'px', top: VBOX.y + 'px', width: VBOX.w + 'px', height: VBOX.h + 'px' });
     const A = el('div', 'A');
+    if (!full) { const sh = el('img', 'fx-shadow'); sh.src = 'assets/fx/card-shadow.webp'; sh.alt = ''; A.appendChild(sh); }
     A.appendChild(el('div', 'vmat'));
     const vw = el('div', 'vwrap');
     const video = el('video', 'vid');
