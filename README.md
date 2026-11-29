@@ -39,6 +39,15 @@ Di rundown, setelah kartu **"Indonesia Raya & Hymne — hadirin berdiri"** (VT09
 - Kalau muncul ⚠ *"Browser memblokir suara/autoplay"*: klik sekali di layar videotron, lalu tekan ▶ Play di control.
 - Kedua video diunduh ke memori display saat dibuka, jadi tetap jalan walau wifi putus.
 
+### Awarding (Rona & Aksara Terbaik)
+
+Setelah kartu **Awarding dan Nominasi** (VT13) ada 5 pasang slide: **kartu judul** ("Rona Terbaik · Cluster …" /
+"Aksara Terbaik") → NEXT → **sertifikat pemenang** (PNG dari panitia, `assets/cert/`). Setelah itu rundown
+kembali seperti semula (Pembagian Sertifikat, Dokumentasi).
+
+- Rundown yang sudah tersimpan di laptop otomatis mendapat 10 slide ini (disisipkan sebelum Pembagian Sertifikat) — editan lain tidak hilang.
+- Sertifikat juga ada di **+ Sisipkan slide** (🏆 Sertifikat …). Ganti PNG: taruh di folder induk lalu `node scripts/build-certs.mjs "<folder>"`.
+
 ### Shortcut
 
 | Tombol | Control | Display (fallback tanpa UI) |

@@ -13,6 +13,16 @@
   const saved = BDSync.load();
   if (saved) { rev = saved.rev || 0; state = saved.state; }
   else { state = BDSync.defaultState(); rev = 1; BDSync.save(rev, state); }
+  // rundown lama (tersimpan sebelum slide awarding ditambahkan): sisipkan item awarding default sekali
+  (function migrateAwarding() {
+    const def = ((window.BD_RUNDOWN_DEFAULT || {}).items || []).filter(i => /^aw\d/.test(i.id));
+    if (!def.length || state.items.some(i => /^aw\d/.test(i.id))) return;
+    const list = state.items.slice();
+    let at = list.findIndex(i => i.slide === 'VT16');
+    if (at < 0) { const a = list.map(i => i.slide).lastIndexOf('VT13'); at = a < 0 ? list.length : a + 1; }
+    list.splice(at, 0, ...JSON.parse(JSON.stringify(def)));
+    state = { ...state, items: list }; rev += 1; BDSync.save(rev, state);
+  })();
 
   function commit(next, { undoable = true } = {}) {
     if (!next || next === state) return;
@@ -83,6 +93,10 @@
     if (it.slide === 'VIDEO') {
       const p = videoPoster(it.video);
       return `<div class="th vid" style="background-image:url(${p || 'assets/thumb/VT09.webp'})"><span class="badge">▶ ${esc((M.videos[it.video] || {}).title || 'Video')}</span></div>`;
+    }
+    if (it.slide === 'CERT') {
+      const c = (M.certs || {})[it.cert] || {};
+      return `<div class="th cert" style="background-image:url(${esc(c.thumb || '')})"></div>`;
     }
     if (it.slide === 'CUSTOM') {
       const c = it.custom || {};
@@ -212,16 +226,18 @@
   function libItems() {
     const out = Object.entries(M.slides).map(([id, s]) => ({ key: id, label: s.title, slide: id }));
     for (const [k, v] of Object.entries(M.videos || {})) out.push({ key: 'VIDEO:' + k, label: '▶ Video ' + v.title, slide: 'VIDEO', video: k });
+    for (const [k, c] of Object.entries(M.certs || {})) out.push({ key: 'CERT:' + k, label: '🏆 Sertifikat ' + c.title, slide: 'CERT', cert: k });
     out.push({ key: 'CUSTOM', label: 'Kartu kustom', slide: 'CUSTOM' });
     return out;
   }
   function renderLib() {
-    $('#libGrid').innerHTML = libItems().map(l => `<div class="lib" data-lib="${esc(l.key)}">${thumbHTML({ slide: l.slide, video: l.video, label: l.label, custom: l.slide === 'CUSTOM' ? { title: 'Teks bebas' } : null })}<span>${esc(l.slide === 'VIDEO' ? '' : l.key)} ${esc(l.label)}</span></div>`).join('');
+    $('#libGrid').innerHTML = libItems().map(l => `<div class="lib" data-lib="${esc(l.key)}">${thumbHTML({ slide: l.slide, video: l.video, cert: l.cert, label: l.label, custom: l.slide === 'CUSTOM' ? { title: 'Teks bebas' } : null })}<span>${esc(l.slide === 'VIDEO' || l.slide === 'CERT' ? '' : l.key)} ${esc(l.label)}</span></div>`).join('');
   }
   function insertLib(key, at) {
     const l = libItems().find(x => x.key === key); if (!l) return;
     const it = { id: BDSync.uid(), label: l.label, slide: l.slide, section: (R.current(state) || {}).section || '', est: '', dur: 5, hidden: false, note: 'disisipkan' };
     if (l.video) { it.video = l.video; it.autoNext = false; }
+    if (l.cert) it.cert = l.cert;
     if (l.slide === 'CUSTOM') it.custom = { eyebrow: '', title: 'Judul kartu', sub: '' };
     if (at == null) at = R.idx(state) + 1;
     updItems(list => { list.splice(at, 0, it); return list; });
@@ -252,7 +268,7 @@
     if (dlg.returnValue !== 'ok' || !editId) return;
     const it = items().find(i => i.id === editId); if (!it) return;
     const patch = { label: form.label.value.trim() || it.label, section: form.section.value, est: form.est.value, dur: +form.dur.value || 0, note: form.note.value };
-    if (it.slide === 'CUSTOM') { patch.custom = { eyebrow: form.c_eyebrow.value, title: form.c_title.value, sub: form.c_sub.value }; if ((patch.label === 'Kartu kustom' || !patch.label) && form.c_title.value) patch.label = form.c_title.value; }
+    if (it.slide === 'CUSTOM') { patch.custom = { ...(it.custom || {}), eyebrow: form.c_eyebrow.value, title: form.c_title.value, sub: form.c_sub.value }; if ((patch.label === 'Kartu kustom' || !patch.label) && form.c_title.value) patch.label = form.c_title.value; }
     if (it.slide === 'VIDEO') { patch.autoNext = form.autoNext.checked; patch.full = form.full.checked; }
     setItem(editId, patch);
     editId = null;

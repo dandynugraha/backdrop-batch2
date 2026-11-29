@@ -54,7 +54,7 @@
   const controlAlive = () => Date.now() - lastPing < 5000;
 
   // ---------- render ----------
-  const sig = (item, mode) => item ? JSON.stringify([item.slide, item.video || '', !!item.full, item.custom || null, mode === 'flat']) : '';
+  const sig = (item, mode) => item ? JSON.stringify([item.slide, item.video || '', item.cert || '', !!item.full, item.custom || null, mode === 'flat']) : '';
   const SESSION = new Set(['VT06>VT07', 'VT07>VT08']);
 
   function apply(next) {

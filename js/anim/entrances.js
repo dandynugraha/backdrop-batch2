@@ -98,6 +98,16 @@
       get(s, 'stamp').forEach(l => stampSlap(tl, l.el, 0.75));
       get(s, 'seal').forEach(l => sealDrop(tl, l.el, 0.9));
     },
+    cert(s, tl) {
+      get(s, 'vframe').forEach(l => {
+        tl.fromTo(l.el, { y: 260, scale: 0.7, rotation: -5, opacity: 0 }, { y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.9, ease: 'back.out(1.4)', immediateRender: true }, 0)
+          .call(() => shake(6, 0.14), null, 0.55);
+      });
+      get(s, 'stamp').forEach(l => stampSlap(tl, l.el, 0.8));
+      get(s, 'seal').forEach(l => sealDrop(tl, l.el, 0.95));
+      get(s, 'toga').forEach(l => togaThrow(tl, l.el, 0.7, false));
+      get(s, 'medal').forEach(l => tl.fromTo(l.el, { rotation: -50, y: -300, opacity: 0, transformOrigin: '50% 0%' }, { rotation: 0, y: 0, opacity: 1, duration: 1.1, ease: 'elastic.out(1,0.45)', immediateRender: true }, 1.0));
+    },
     flat(s, tl) { /* tanpa entrance; transisi crossfade */ },
   };
 

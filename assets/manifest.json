@@ -4,7 +4,7 @@
   "w": 3840,
   "h": 2160
  },
- "generated": "2026-11-29T01:44:54.986Z",
+ "generated": "2026-11-29T05:04:35.448Z",
  "slides": {
   "VT01": {
    "title": "Standby / Open Gate",
@@ -1617,6 +1617,38 @@
    "src": "assets/video/himne-ipb.mp4",
    "dur": 113.1,
    "poster": "VT09"
+  }
+ },
+ "certs": {
+  "aw01": {
+   "title": "Muhammad Ihsan Attahlah Shidiq",
+   "award": "Rona Terbaik · Bisnis dan Analisis Strategi",
+   "src": "assets/cert/aw01.webp",
+   "thumb": "assets/cert/aw01-t.webp"
+  },
+  "aw02": {
+   "title": "Hanisa Ramania",
+   "award": "Rona Terbaik · Desain dan Visual Kreatif",
+   "src": "assets/cert/aw02.webp",
+   "thumb": "assets/cert/aw02-t.webp"
+  },
+  "aw03": {
+   "title": "Cepi Agustian",
+   "award": "Rona Terbaik · Penulisan Ilmiah",
+   "src": "assets/cert/aw03.webp",
+   "thumb": "assets/cert/aw03-t.webp"
+  },
+  "aw04": {
+   "title": "Oktaviani Eka Putri",
+   "award": "Rona Terbaik · Olimpiade Sains",
+   "src": "assets/cert/aw04.webp",
+   "thumb": "assets/cert/aw04-t.webp"
+  },
+  "aw05": {
+   "title": "Finastika Khoirunnisa",
+   "award": "Aksara Terbaik",
+   "src": "assets/cert/aw05.webp",
+   "thumb": "assets/cert/aw05-t.webp"
   }
  }
 }

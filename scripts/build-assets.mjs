@@ -141,6 +141,14 @@ const manifest = {
     'indonesia-raya': { title: 'Indonesia Raya', src: 'assets/video/indonesia-raya.mp4', dur: 109.4, poster: 'VT09' },
     'himne-ipb': { title: 'Himne IPB', src: 'assets/video/himne-ipb.mp4', dur: 113.1, poster: 'VT09' },
   },
+  // sertifikat awarding (scripts/build-certs.mjs), 2000x1414
+  certs: {
+    aw01: { title: 'Muhammad Ihsan Attahlah Shidiq', award: 'Rona Terbaik · Bisnis dan Analisis Strategi', src: 'assets/cert/aw01.webp', thumb: 'assets/cert/aw01-t.webp' },
+    aw02: { title: 'Hanisa Ramania', award: 'Rona Terbaik · Desain dan Visual Kreatif', src: 'assets/cert/aw02.webp', thumb: 'assets/cert/aw02-t.webp' },
+    aw03: { title: 'Cepi Agustian', award: 'Rona Terbaik · Penulisan Ilmiah', src: 'assets/cert/aw03.webp', thumb: 'assets/cert/aw03-t.webp' },
+    aw04: { title: 'Oktaviani Eka Putri', award: 'Rona Terbaik · Olimpiade Sains', src: 'assets/cert/aw04.webp', thumb: 'assets/cert/aw04-t.webp' },
+    aw05: { title: 'Finastika Khoirunnisa', award: 'Aksara Terbaik', src: 'assets/cert/aw05.webp', thumb: 'assets/cert/aw05-t.webp' },
+  },
 };
 
 // mode per slide dari hasil verify (kalau ada)
@@ -185,7 +193,7 @@ async function walk(d) {
     if (e.isDirectory()) await walk(p); else files.push(p);
   }
 }
-for (const d of ['css', 'js', 'vendor', 'data', 'assets/layers', 'assets/flat', 'assets/thumb', 'assets/fonts', 'assets/fx']) {
+for (const d of ['css', 'js', 'vendor', 'data', 'assets/layers', 'assets/flat', 'assets/thumb', 'assets/fonts', 'assets/fx', 'assets/cert']) {
   try { await walk(d); } catch {}
 }
 files.push('assets/manifest.js', 'assets/manifest.json', 'index.html', 'control.html', './');

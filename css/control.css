@@ -120,3 +120,4 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; }
 #toast { position: fixed; left: 50%; top: 70px; transform: translate(-50%, -20px); background: #FFE45C; color: #1a1200; font-weight: 600; padding: 10px 16px; border-radius: 10px; opacity: 0; transition: .25s; pointer-events: none; z-index: 40; max-width: 70vw; text-align: center; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 [hidden] { display: none !important; }
+.th.cert { background-color: #2b1a40; background-size: contain; }

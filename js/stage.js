@@ -92,6 +92,7 @@
 
     if (slideId === 'VIDEO') return buildVideo(item, out);
     if (slideId === 'CUSTOM') return buildCustom(item, out);
+    if (slideId === 'CERT') return buildCert(item, out);
 
     const def = M.slides[slideId];
     if (!def) { root.appendChild(el('div', 'missing')); return out; }
@@ -171,13 +172,13 @@
 
   function buildCustom(item, out) {
     out.template = 'card';
-    const base = M.slides.VT02.layers;
     const c = item.custom || {};
+    const base = (M.slides[c.base] || M.slides.VT02).layers;
     const pre = base.filter(l => !['eyebrow', 'title', 'sub'].includes(l.kind));
     const iStamp = pre.findIndex(l => l.kind === 'stamp');
     appendLayers(pre.slice(0, iStamp), out);
     // teks kustom (DOM) disisipkan sebelum stamp agar z-order sama dengan desain
-    const t = el('div', 'k-customtext', { position: 'absolute', left: '620px', top: '520px', width: '2600px', height: '1150px' });
+    const t = el('div', 'k-customtext' + (c.base === 'VT13' ? ' aw' : ''), { position: 'absolute', left: '620px', top: '520px', width: '2600px', height: '1150px' });
     const mk = (cls, txt) => { const L = el('div', 'L ' + cls); const A = el('div', 'A'); A.textContent = txt; L.appendChild(A); return L; };
     const eb = mk('k-eyebrow c-eyebrow', c.eyebrow || '');
     const ti = mk('k-title c-title', c.title || item.label || '');
@@ -188,6 +189,31 @@
     out.el.appendChild(t);
     out.layers.push({ kind: 'eyebrow', el: eb, inner: eb.firstChild }, { kind: 'title', el: ti, inner: ti.firstChild }, { kind: 'sub', el: su, inner: su.firstChild });
     appendLayers(pre.slice(iStamp), out);
+    return out;
+  }
+
+  // Slide sertifikat awarding: latar Awarding (VT13) + sertifikat PNG di bingkai airmail
+  const CBOX = { x: 904, y: 330, w: 2032, h: 1460 };
+  function buildCert(item, out) {
+    out.template = 'cert';
+    const base = M.slides.VT13.layers;
+    const c = (M.certs || {})[item.cert] || {};
+    appendLayers(base, out, l => l.kind === 'bg' || l.kind === 'frame');
+    const fr = el('div', 'L k-vframe k-cert', { left: CBOX.x + 'px', top: CBOX.y + 'px', width: CBOX.w + 'px', height: CBOX.h + 'px' });
+    const A = el('div', 'A');
+    const sh = el('img', 'fx-shadow'); sh.src = 'assets/fx/card-shadow.webp'; sh.alt = ''; A.appendChild(sh);
+    A.appendChild(el('div', 'vmat'));
+    const w = el('div', 'vwrap cwrap');
+    const img = el('img', 'cimg'); img.src = c.src || ''; img.alt = c.title || '';
+    w.appendChild(img); A.appendChild(w);
+    fr.appendChild(A);
+    out.el.appendChild(fr);
+    out.layers.push({ kind: 'vframe', el: fr, inner: A });
+    appendLayers([
+      { kind: 'stamp', key: '15x9bcr', x: CBOX.x + CBOX.w - 300, y: CBOX.y - 150, w: 428, h: 470 },
+      { kind: 'seal', key: 'zos8jq', x: CBOX.x - 150, y: CBOX.y + CBOX.h - 250, w: 342, h: 336 },
+    ], out);
+    appendLayers(base, out, l => l.kind === 'toga' || l.kind === 'medal' || l.kind === 'top');
     return out;
   }
 
